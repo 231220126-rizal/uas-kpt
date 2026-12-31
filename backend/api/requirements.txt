@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+asyncpg
+redis
+aio-pika
+pydantic

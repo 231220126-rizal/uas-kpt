@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan UAS - Toko Buku Terdistribusi</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 8.85pt;
+    line-height: 1.38;
+    color: #1f2937;
+    background: #ffffff;
+  }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background: #ffffff;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover-top {
+    background: #003366;
+    color: #ffffff;
+    text-align: center;
+    padding: 13mm 18mm 11mm;
+  }
+  .cover-logo {
+    width: 42mm;
+    height: 42mm;
+    object-fit: contain;
+    margin-bottom: 6mm;
+    display: inline-block;
+  }
+  .cover-univ {
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.55;
+    margin: 0;
+    text-align: center;
+  }
+  .cover-body {
+    padding: 15mm 24mm 8mm;
+    text-align: center;
+  }
+  .cover-title {
+    font-size: 28pt;
+    font-weight: 800;
+    color: #003366;
+    margin: 0 0 3.5mm;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    font-weight: 500;
+    color: #2e74b5;
+    margin: 0 0 8mm;
+    text-align: center;
+  }
+  .cover-theme {
+    display: inline-block;
+    width: 100%;
+    max-width: 132mm;
+    background: #003366;
+    color: #ffffff;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 3.6mm 6mm;
+    margin: 0 auto 12mm;
+    text-align: center;
+  }
+  .cover-table {
+    width: 100%;
+    max-width: 144mm;
+    margin: 0 auto;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 10.5pt;
+  }
+  .cover-table td {
+    padding: 3.2mm 3.5mm;
+    border: 0.6pt solid #c9d6e5;
+  }
+  .cover-table td.lbl {
+    width: 34%;
+    background: #f3f6fa;
+    color: #003366;
+    font-weight: 700;
+  }
+  .cover-table td.sep {
+    width: 4%;
+    text-align: center;
+    background: #f3f6fa;
+    color: #003366;
+    font-weight: 700;
+    border-left: none;
+    border-right: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .cover-table td.val {
+    width: 62%;
+    color: #1f2937;
+    background: #ffffff;
+  }
+  .cover-note {
+    max-width: 144mm;
+    margin: 8mm auto 0;
+    font-size: 8.8pt;
+    color: #4b5563;
+    background: #f0f5fa;
+    border: 0.6pt solid #c5d9ed;
+    border-left: 3pt solid #2e74b5;
+    padding: 2.8mm 4mm;
+    text-align: left;
+  }
+  .cover-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18mm;
+    background: #003366;
+    color: #dbe7f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5pt;
+    letter-spacing: 0.4px;
+  }
+
+  /* ===== RUNNING HEADER & FOOTER ===== */
+  .page-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 11.5mm;
+    background: #003366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8.8pt;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .page-footer {
+    position: absolute;
+    bottom: 0;
+    left: 14.5mm;
+    right: 14.5mm;
+    height: 12.5mm;
+    border-top: 1pt solid #003366;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8.1pt;
+    color: #374151;
+    padding-bottom: 1.5mm;
+  }
+  .content {
+    padding: 15mm 14.5mm 15mm;
+  }
+
+  /* ===== HEADINGS ===== */
+  .h1 {
+    background: #003366;
+    color: #ffffff;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 2.3mm 4mm;
+    margin: 0 0 3.2mm;
+  }
+  .h2 {
+    background: #2e74b5;
+    color: #ffffff;
+    font-size: 9.4pt;
+    font-weight: 700;
+    padding: 1.45mm 3.2mm;
+    margin: 3mm 0 1.8mm;
+  }
+  .h3 {
+    color: #003366;
+    font-size: 9.1pt;
+    font-weight: 700;
+    margin: 2.6mm 0 1.1mm;
+  }
+  .h3::before {
+    content: "";
+    display: inline-block;
+    width: 4.5mm;
+    height: 1.6pt;
+    background: #2e74b5;
+    vertical-align: middle;
+    margin-right: 2mm;
+    margin-bottom: 0.8mm;
+  }
+
+  p {
+    margin: 0 0 2.1mm;
+    text-align: justify;
+  }
+  ul.dots {
+    margin: 0.8mm 0 2.1mm;
+    padding-left: 0;
+    list-style: none;
+  }
+  ul.dots li {
+    position: relative;
+    padding-left: 4.8mm;
+    margin-bottom: 0.9mm;
+    text-align: justify;
+  }
+  ul.dots li::before {
+    content: "";
+    position: absolute;
+    left: 0.7mm;
+    top: 1.9mm;
+    width: 2.1mm;
+    height: 2.1mm;
+    border-radius: 50%;
+    background: #2e74b5;
+  }
+  ol.steps {
+    margin: 0.8mm 0 1.8mm;
+    padding-left: 5.5mm;
+  }
+  ol.steps li {
+    margin-bottom: 1.05mm;
+    padding-left: 0.8mm;
+    text-align: justify;
+  }
+  ol.steps li::marker {
+    color: #003366;
+    font-weight: 700;
+  }
+
+  /* ===== TABLES ===== */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5mm 0 2.4mm;
+    font-size: 8.3pt;
+    line-height: 1.32;
+    table-layout: fixed;
+  }
+  table.data th {
+    background: #003366;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 1.75mm 2.1mm;
+    border: 0.5pt solid #003366;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.data th.c, table.data td.c {
+    text-align: center;
+  }
+  table.data td {
+    padding: 1.45mm 2.1mm;
+    border: 0.5pt solid #c9d6e5;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  table.data tbody tr:nth-child(even) td {
+    background: #f4f7fb;
+  }
+  table.compact {
+    font-size: 7.7pt;
+    line-height: 1.28;
+  }
+  table.compact th, table.compact td {
+    padding: 1.15mm 1.75mm;
+  }
+
+  /* ===== CODE / CALLOUT / CAPTION ===== */
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.6pt;
+    background: #eef3f8;
+    color: #003366;
+    padding: 0.1mm 0.75mm;
+    border-radius: 1.2pt;
+  }
+  pre.cmd {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 7.3pt;
+    line-height: 1.32;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 2mm 3mm;
+    margin: 1mm 0 2mm;
+    border-left: 3pt solid #2e74b5;
+    border-radius: 2pt;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .cmd-kw { color: #7dd3fc; font-weight: 700; }
+  .cmd-cm { color: #94a3b8; }
+  .cmd-st { color: #86efac; }
+
+  .callout {
+    background: #f0f5fa;
+    border: 0.6pt solid #b8d0e8;
+    border-left: 3.2pt solid #2e74b5;
+    padding: 2.1mm 3.2mm;
+    margin: 1.8mm 0 2.4mm;
+    font-size: 8.3pt;
+  }
+  .callout-warn {
+    background: #fff8eb;
+    border: 0.6pt solid #e5c687;
+    border-left: 3.2pt solid #c97a10;
+    padding: 2.1mm 3.2mm;
+    margin: 1.8mm 0 2.4mm;
+    font-size: 8.3pt;
+  }
+  .callout strong { color: #003366; }
+  .callout-warn strong { color: #8a4f00; }
+
+  .caption {
+    text-align: center;
+    font-size: 8pt;
+    font-style: italic;
+    color: #4b5563;
+    margin: 1mm 0 2.4mm;
+  }
+  .diagram-box {
+    border: 0.7pt solid #c5d5e6;
+    background: #fbfdff;
+    padding: 1.8mm;
+    margin: 1.2mm 0 0.8mm;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 7.2pt;
+    font-weight: 700;
+    padding: 0.35mm 1.5mm;
+    border-radius: 2pt;
+    white-space: nowrap;
+  }
+  .b-get { background: #dbeafe; color: #1e40af; }
+  .b-post { background: #dcfce7; color: #166534; }
+  .b-put { background: #fef3c7; color: #92400e; }
+  .b-del { background: #fee2e2; color: #991b1b; }
+  .b-wait { background: #fef3c7; color: #92400e; border: 0.4pt solid #e5c687; }
+  .b-sync { background: #dbeafe; color: #003366; }
+  .b-async { background: #ffedd5; color: #9a3412; }
+
+  .two-col {
+    display: flex;
+    gap: 3.5mm;
+    margin: 1.2mm 0 2mm;
+  }
+  .two-col > div { flex: 1; }
+  .card {
+    border: 0.6pt solid #c5d5e6;
+    border-top: 2.3pt solid #003366;
+    background: #f8fbff;
+    padding: 2.1mm 2.7mm;
+    font-size: 8.15pt;
+  }
+  .card-warn { border-top-color: #b45309; background: #fffcf5; border-color: #ebd3aa; }
+  .card-blue { border-top-color: #2e74b5; }
+  .card h4 {
+    margin: 0 0 1.2mm;
+    font-size: 8.6pt;
+    color: #003366;
+  }
+  .card-warn h4 { color: #92400e; }
+
+  .legend-row {
+    display: flex;
+    justify-content: center;
+    gap: 7mm;
+    font-size: 7.9pt;
+    margin-top: 1.2mm;
+    color: #374151;
+  }
+  .legend-line {
+    display: inline-block;
+    width: 9mm;
+    height: 0;
+    vertical-align: middle;
+    margin-right: 1.5mm;
+    margin-bottom: 0.6mm;
+  }
+  .sign-box {
+    margin-top: 5mm;
+    text-align: right;
+    font-size: 8.8pt;
+    padding-right: 6mm;
+  }
+  .sign-box .name {
+    margin-top: 12mm;
+    font-weight: 700;
+    color: #003366;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HALAMAN 1: COVER ==================== -->
+<section class="page">
+  <div class="cover-top">
+    <img src="logo_umpontianak.png" alt="Logo Universitas Muhammadiyah Pontianak" class="cover-logo">
+    <p class="cover-univ">
+      UNIVERSITAS MUHAMMADIYAH PONTIANAK<br>
+      FAKULTAS TEKNIK DAN ILMU KOMPUTER<br>
+      PROGRAM STUDI TEKNIK INFORMATIKA
+    </p>
+  </div>
+
+  <div class="cover-body">
+    <h1 class="cover-title">LAPORAN UAS</h1>
+    <p class="cover-subtitle">Komputasi Paralel dan Terdistribusi</p>
+    <div class="cover-theme">Tema: "Toko Buku Terdistribusi"</div>
+
+    <table class="cover-table">
+      <tr><td class="lbl">Nama</td><td class="sep">:</td><td class="val">Muhammad Rizal Assidiq</td></tr>
+      <tr><td class="lbl">NIM</td><td class="sep">:</td><td class="val">231220126</td></tr>
+      <tr><td class="lbl">Program Studi</td><td class="sep">:</td><td class="val">Teknik Informatika</td></tr>
+      <tr><td class="lbl">Mata Kuliah</td><td class="sep">:</td><td class="val">Komputasi Paralel dan Terdistribusi</td></tr>
+      <tr><td class="lbl">Dosen</td><td class="sep">:</td><td class="val">Yulrio Brianorman, S.Si., M.T.</td></tr>
+      <tr><td class="lbl">Semester</td><td class="sep">:</td><td class="val">Ganjil 2026/2027</td></tr>
+    </table>
+
+    <div class="cover-note">
+      <strong>Video Presentasi UAS (YouTube Unlisted):</strong> <em>(isi tautan video setelah diunggah)</em><br>
+      <strong>Repositori / Folder Proyek:</strong> <code>proyek-uas</code> &mdash; Docker Compose (7 layanan terdistribusi)
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    Pontianak, Desember 2026
+  </div>
+</section>
+
+<!-- ==================== HALAMAN 2: DESKRIPSI APLIKASI ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">1. Deskripsi Aplikasi</div>
+
+    <div class="h2">1.1 Tema Aplikasi</div>
+    <p>Aplikasi yang dikembangkan pada proyek UAS ini adalah <strong>Toko Buku Terdistribusi</strong>, yaitu pengembangan arsitektur dari proyek UTS (<em>Toko Buku API</em>) yang sebelumnya bersifat monolitik (FastAPI + SQLite + <code>BackgroundTasks</code>) menjadi sistem terdistribusi penuh berbasis <strong>7 layanan container</strong> yang diorkestrasi menggunakan Docker Compose. Sistem memisahkan antarmuka web (<strong>Laravel 12 + PHP-FPM + Nginx</strong>), layanan REST API asinkron (<strong>FastAPI + Uvicorn</strong>), basis data relasional (<strong>PostgreSQL 16</strong>), lapisan cache dan rate limiting (<strong>Redis 7</strong>), serta pemrosesan transaksi asinkron melalui <em>message broker</em> (<strong>RabbitMQ 3.13 + Python Worker</strong>).</p>
+
+    <div class="h2" style="margin:2.4mm 0 1.4mm;">1.2 Fitur Utama</div>
+    <ul class="dots" style="font-size:8.45pt; line-height:1.34;">
+      <li><strong>CRUD lengkap katalog buku</strong> (Create, Read, Update, Delete) dengan paginasi (<code>?skip=0&amp;limit=10</code>) serta validasi skema menggunakan Pydantic v2.</li>
+      <li><strong>Caching Cache-Aside dengan Redis</strong> pada <code>GET /books</code> dan <code>GET /books/{id}</code> (TTL 60 detik) beserta invalidasi otomatis saat data buku atau stok berubah.</li>
+      <li><strong>Rate limiting atomik</strong> pada <code>POST /transactions</code> menggunakan Redis pipeline (<code>INCR</code> + <code>EXPIRE 10 NX</code>) dengan respons HTTP <code>429 Too Many Requests</code>.</li>
+      <li><strong>Transaksi pembelian asinkron berbasis RabbitMQ</strong>: API langsung membalas HTTP <code>202 Accepted</code> (<code>pending</code>), sedangkan worker memproses alur <code>pending &rarr; processing &rarr; completed / failed</code>.</li>
+      <li><strong>Keandalan antrean pesan</strong>: antrean tahan banting (<em>durable</em>), pesan persisten, <em>publisher confirm</em>, retry dengan <em>exponential backoff</em>, serta <em>Dead Letter Queue</em> (<code>transaksi.dlq</code>).</li>
+      <li><strong>Pencegahan race condition lintas worker</strong> melalui transaksi PostgreSQL, kunci baris <code>FOR UPDATE</code>, dan pembaruan stok bersyarat (<code>WHERE id=$1 AND stok&gt;=$2</code>).</li>
+      <li><strong>Toleransi kesalahan (<em>fault tolerance</em>)</strong>: fallback otomatis ke PostgreSQL saat Redis mati, rollback baris <code>pending</code> dan HTTP <code>503</code> saat RabbitMQ mati, serta penahanan pesan di antrean saat worker berhenti.</li>
+      <li><strong>Antarmuka web Laravel 12 &amp; laporan ringkasan</strong>: halaman katalog (<code>/</code>), transaksi dengan <em>polling</em> status tiap 2 detik (<code>/transaksi</code>), dan ringkasan per status (<code>/laporan</code>).</li>
+    </ul>
+
+    <div class="h2">1.3 Evolusi Arsitektur: UTS vs. UAS</div>
+    <table class="data compact" style="font-size:7.65pt;">
+      <thead>
+        <tr>
+          <th style="width:22%;">Aspek</th>
+          <th style="width:36%;">Proyek UTS (Toko Buku API)</th>
+          <th style="width:42%;">Proyek UAS (Toko Buku Terdistribusi)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Basis Data</strong></td><td>SQLite (file-based, <code>aiosqlite</code>), rentan <em>file-level locking</em>.</td><td>PostgreSQL 16 (<code>asyncpg</code> connection pool min 2 / maks 10, advisory lock).</td></tr>
+        <tr><td><strong>Pemrosesan Async</strong></td><td><code>BackgroundTasks</code> in-process FastAPI (hilang jika API crash).</td><td>RabbitMQ 3.13 (durable queue, persistent msg) + Python Worker terpisah + DLQ.</td></tr>
+        <tr><td><strong>Pencegahan Race</strong></td><td><code>asyncio.Lock</code> (hanya efektif di 1 proses worker).</td><td>Idempotensi status + <code>SELECT ... FOR UPDATE</code> + conditional <code>UPDATE stok&gt;=$2</code>.</td></tr>
+        <tr><td><strong>Caching</strong></td><td>Belum tersedia.</td><td>Redis 7 (cache-aside TTL 60 detik, invalidasi <code>scan_iter</code>).</td></tr>
+        <tr><td><strong>Rate Limiting</strong></td><td>Belum tersedia.</td><td>Redis pipeline atomik fixed window 10 detik (default <code>RATE_LIMIT=10</code>).</td></tr>
+        <tr><td><strong>Frontend</strong></td><td>Belum tersedia (hanya Swagger / script).</td><td>Laravel 12 + PHP 8.3-FPM + Nginx reverse proxy (server-side API call).</td></tr>
+        <tr><td><strong>Deployment</strong></td><td>Manual lokal (<code>uvicorn</code> langsung).</td><td>Docker Compose (7 layanan terisolasi dengan <em>healthcheck</em> &amp; volume persisten).</td></tr>
+        <tr><td><strong>Uji Beban</strong></td><td>Script manual <code>asyncio + httpx</code>.</td><td>Locust (<code>ReadUser</code> &amp; <code>WriteUser</code>) melalui <code>locustfile.py</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="h2" style="margin:2.4mm 0 1.3mm;">1.4 Batasan Sistem</div>
+    <ul class="dots" style="font-size:8.35pt; line-height:1.33;">
+      <li>Belum dilengkapi sistem autentikasi/otorisasi pengguna serta komunikasi eksternal masih HTTP (belum HTTPS/TLS).</li>
+      <li>Rate limiter menggunakan <code>req.client.host</code>; permintaan yang masuk melalui proxy Laravel berbagi IP container yang sama.</li>
+      <li>Retry pada worker memakai <code>asyncio.sleep()</code> di dalam handler sehingga sementara menahan slot <code>prefetch_count</code>.</li>
+      <li>Pengujian beban dan <em>fault tolerance</em> memerlukan Docker Engine (WSL 2 / virtualisasi aktif) untuk memperoleh angka pengukuran aktual.</li>
+    </ul>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 2/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 3: SOAL A1a ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">2. Bagian A &ndash; Pemahaman Konsep</div>
+
+    <div class="h2">Soal A1 &ndash; Arsitektur Terdistribusi (8 Poin)</div>
+
+    <div class="h3">a. Diagram arsitektur sistem (jalur komunikasi sinkron HTTP dan asinkron queue)</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 740 318" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#003366"/>
+          </marker>
+          <marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+          </marker>
+          <marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e74b5"/>
+          </marker>
+        </defs>
+
+        <!-- Docker network frame -->
+        <rect x="130" y="10" width="600" height="298" rx="8" fill="#f4f8fc" stroke="#2e74b5" stroke-width="1.3" stroke-dasharray="6,4"/>
+        <text x="143" y="25" font-size="9.8" font-weight="700" fill="#2e74b5">Docker Compose Internal Network (proyek-uas)</text>
+
+        <!-- Frontend Laravel group box -->
+        <rect x="144" y="38" width="292" height="82" rx="6" fill="#e8f1fa" stroke="#003366" stroke-width="1.1"/>
+        <text x="155" y="51" font-size="8.2" font-weight="700" fill="#003366">Frontend Laravel (Nginx + PHP-FPM)</text>
+
+        <!-- Clients -->
+        <rect x="10" y="56" width="100" height="54" rx="5" fill="#ffffff" stroke="#003366" stroke-width="1.5"/>
+        <text x="60" y="78" text-anchor="middle" font-size="10.2" font-weight="700" fill="#003366">Pengguna</text>
+        <text x="60" y="93" text-anchor="middle" font-size="8.4" fill="#4b5563">Web Browser</text>
+
+        <rect x="10" y="156" width="100" height="62" rx="5" fill="#ffffff" stroke="#003366" stroke-width="1.5"/>
+        <text x="60" y="177" text-anchor="middle" font-size="10.2" font-weight="700" fill="#003366">Klien API</text>
+        <text x="60" y="192" text-anchor="middle" font-size="8.2" fill="#4b5563">Swagger / Locust</text>
+        <text x="60" y="204" text-anchor="middle" font-size="8.2" fill="#4b5563">curl / httpx</text>
+
+        <!-- Nginx -->
+        <rect x="154" y="57" width="118" height="55" rx="5" fill="#003366"/>
+        <text x="213" y="77" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">frontend-nginx</text>
+        <text x="213" y="91" text-anchor="middle" font-size="8" fill="#dbeafe">nginx:1.27-alpine</text>
+        <text x="213" y="103" text-anchor="middle" font-size="7.9" font-weight="700" fill="#93c5fd">Host :8080 &rarr; :80</text>
+
+        <!-- PHP-FPM -->
+        <rect x="302" y="57" width="124" height="55" rx="5" fill="#2e74b5"/>
+        <text x="364" y="77" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">frontend-php</text>
+        <text x="364" y="91" text-anchor="middle" font-size="8" fill="#e0f2fe">Laravel 12 / PHP 8.3</text>
+        <text x="364" y="103" text-anchor="middle" font-size="7.9" fill="#e0f2fe">FastCGI :9000</text>
+
+        <!-- API -->
+        <rect x="196" y="150" width="164" height="74" rx="6" fill="#003366"/>
+        <text x="278" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Layanan API (FastAPI)</text>
+        <text x="278" y="187" text-anchor="middle" font-size="8.4" fill="#dbeafe">Uvicorn --workers ${WORKERS}</text>
+        <text x="278" y="200" text-anchor="middle" font-size="8.1" fill="#dbeafe">Pydantic + asyncpg pool</text>
+        <text x="278" y="214" text-anchor="middle" font-size="8.1" font-weight="700" fill="#93c5fd">Host :8000 &rarr; :8000</text>
+
+        <!-- Redis -->
+        <rect x="448" y="114" width="126" height="58" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.6"/>
+        <text x="511" y="135" text-anchor="middle" font-size="10.2" font-weight="700" fill="#991b1b">Redis 7</text>
+        <text x="511" y="149" text-anchor="middle" font-size="8" fill="#4b5563">Cache-Aside (TTL 60s)</text>
+        <text x="511" y="161" text-anchor="middle" font-size="8" fill="#4b5563">Rate Limit (:6379)</text>
+
+        <!-- PostgreSQL -->
+        <rect x="594" y="114" width="122" height="58" rx="5" fill="#ffffff" stroke="#003366" stroke-width="1.6"/>
+        <text x="655" y="135" text-anchor="middle" font-size="10.1" font-weight="700" fill="#003366">PostgreSQL 16</text>
+        <text x="655" y="149" text-anchor="middle" font-size="8" fill="#4b5563">books &amp; transactions</text>
+        <text x="655" y="161" text-anchor="middle" font-size="8" fill="#4b5563">vol: pgdata (:5432)</text>
+
+        <!-- RabbitMQ -->
+        <rect x="446" y="226" width="128" height="66" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+        <text x="510" y="246" text-anchor="middle" font-size="10.1" font-weight="700" fill="#92400e">RabbitMQ 3.13</text>
+        <text x="510" y="259" text-anchor="middle" font-size="8" fill="#4b5563">queue: transaksi</text>
+        <text x="510" y="271" text-anchor="middle" font-size="7.9" fill="#4b5563">AMQP :5672 | mqdata</text>
+        <text x="510" y="284" text-anchor="middle" font-size="7.9" font-weight="700" fill="#b45309">UI Host :15672</text>
+
+        <!-- Worker -->
+        <rect x="596" y="226" width="120" height="66" rx="5" fill="#2e74b5"/>
+        <text x="656" y="246" text-anchor="middle" font-size="10.1" font-weight="700" fill="#ffffff">Worker Transaksi</text>
+        <text x="656" y="259" text-anchor="middle" font-size="8" fill="#e0f2fe">Python aio-pika</text>
+        <text x="656" y="271" text-anchor="middle" font-size="7.9" fill="#e0f2fe">prefetch=10 | retry 3x</text>
+        <text x="656" y="284" text-anchor="middle" font-size="7.9" fill="#e0f2fe">FOR UPDATE</text>
+
+        <!-- DLQ -->
+        <rect x="330" y="252" width="90" height="34" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <text x="375" y="267" text-anchor="middle" font-size="8.3" font-weight="700" fill="#9a3412">transaksi.dlq</text>
+        <text x="375" y="279" text-anchor="middle" font-size="7.3" fill="#9a3412">(Dead Letter Queue)</text>
+
+        <!-- ===== SINKRON (SOLID NAVY) ===== -->
+        <line x1="110" y1="84" x2="152" y2="84" stroke="#003366" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="131" y="77" text-anchor="middle" font-size="6.9" font-weight="700" fill="#003366">HTTP</text>
+
+        <line x1="272" y1="84" x2="300" y2="84" stroke="#003366" stroke-width="1.6" marker-end="url(#arr)"/>
+        <text x="286" y="77" text-anchor="middle" font-size="6.1" fill="#003366">FCGI</text>
+
+        <!-- PHP-FPM -> API (sinkron HTTP) -->
+        <path d="M 364 112 L 364 133 L 278 133 L 278 148" fill="none" stroke="#003366" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="321" y="129" text-anchor="middle" font-size="7" font-weight="700" fill="#003366">HTTP Sinkron :8000</text>
+
+        <!-- API Client -> API -->
+        <line x1="110" y1="187" x2="194" y2="187" stroke="#003366" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="152" y="180" text-anchor="middle" font-size="6.9" font-weight="700" fill="#003366">HTTP REST</text>
+
+        <!-- API -> Redis (sinkron) -->
+        <path d="M 360 164 L 408 164 L 408 143 L 446 143" fill="none" stroke="#003366" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="415" y="138" text-anchor="middle" font-size="6.6" fill="#003366">TCP</text>
+
+        <!-- API -> Postgres (sinkron) -->
+        <path d="M 360 185 L 655 185 L 655 174" fill="none" stroke="#003366" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="430" y="196" text-anchor="middle" font-size="6.9" fill="#003366">SQL Sinkron (asyncpg)</text>
+
+        <!-- Worker -> Postgres (sinkron) -->
+        <path d="M 679 226 L 679 174" fill="none" stroke="#003366" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="703" y="203" text-anchor="middle" font-size="6.7" fill="#003366">UPDATE</text>
+
+        <!-- ===== ASINKRON (DASHED ORANGE) ===== -->
+        <!-- API -> RabbitMQ (asinkron queue) -->
+        <path d="M 308 224 L 308 242 L 444 242" fill="none" stroke="#b45309" stroke-width="1.9" stroke-dasharray="6,3" marker-end="url(#arrR)"/>
+        <text x="377" y="237" text-anchor="middle" font-size="6.9" font-weight="700" fill="#92400e">AMQP Publish (Queue)</text>
+
+        <!-- RabbitMQ -> Worker (asinkron queue) -->
+        <line x1="574" y1="259" x2="594" y2="259" stroke="#b45309" stroke-width="1.9" stroke-dasharray="5,2.5" marker-end="url(#arrR)"/>
+
+        <!-- RabbitMQ -> DLQ -->
+        <line x1="446" y1="269" x2="422" y2="269" stroke="#c2410c" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrR)"/>
+
+        <!-- ===== CACHE INVALIDATION (DASHED BLUE) ===== -->
+        <path d="M 622 226 L 622 209 L 511 209 L 511 174" fill="none" stroke="#2e74b5" stroke-width="1.4" stroke-dasharray="4,2.5" marker-end="url(#arrB)"/>
+        <text x="568" y="218" text-anchor="middle" font-size="6.8" fill="#2e74b5">invalidate cache</text>
+      </svg>
+      <div class="legend-row">
+        <span><span class="legend-line" style="border-top:2pt solid #003366;"></span><strong>Sinkron</strong> (HTTP / FastCGI / TCP DB-Cache)</span>
+        <span><span class="legend-line" style="border-top:2pt dashed #b45309;"></span><strong>Asinkron</strong> (RabbitMQ Message Queue)</span>
+        <span><span class="legend-line" style="border-top:1.7pt dashed #2e74b5;"></span><strong>Invalidasi Cache</strong> (Redis)</span>
+      </div>
+    </div>
+    <p class="caption">Gambar 2.1 &mdash; Diagram Arsitektur Toko Buku Terdistribusi dengan Penandaan Jalur Sinkron dan Asinkron</p>
+
+    <div class="h2">Ringkasan Layanan Docker Compose &amp; Jalur Komunikasi</div>
+    <table class="data compact">
+      <thead>
+        <tr>
+          <th style="width:17%;">Layanan</th>
+          <th style="width:23%;">Image / Build</th>
+          <th style="width:11%;" class="c">Port Host</th>
+          <th style="width:14%;" class="c">Komunikasi</th>
+          <th style="width:35%;">Peran &amp; Healthcheck</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>frontend-nginx</code></td><td><code>nginx:1.27-alpine</code></td><td class="c"><code>8080</code></td><td class="c"><span class="badge b-sync">HTTP / FCGI</span></td><td>Gateway request web ke <code>frontend-php:9000</code>.</td></tr>
+        <tr><td><code>frontend-php</code></td><td><code>./frontend</code> (PHP 8.3-FPM)</td><td class="c"><em>internal</em></td><td class="c"><span class="badge b-sync">HTTP</span></td><td>Laravel 12; panggil API server-side (tunggu <code>api</code> healthy).</td></tr>
+        <tr><td><code>api</code></td><td><code>./backend/api</code> (Py 3.12)</td><td class="c"><code>8000</code></td><td class="c"><span class="badge b-sync">HTTP</span> / <span class="badge b-async">AMQP</span></td><td>FastAPI + Uvicorn (<code>--workers</code>); cek <code>GET /</code>.</td></tr>
+        <tr><td><code>worker</code></td><td><code>./backend</code> (<code>worker/</code>)</td><td class="c">&mdash;</td><td class="c"><span class="badge b-async">AMQP</span></td><td>Consumer transaksi, retry 3x, <code>restart: unless-stopped</code>.</td></tr>
+        <tr><td><code>rabbitmq</code></td><td><code>rabbitmq:3.13-mgmt-alpine</code></td><td class="c"><code>15672</code></td><td class="c"><span class="badge b-async">AMQP</span></td><td>Broker antrean <code>transaksi</code> &amp; <code>transaksi.dlq</code> (<code>mqdata</code>).</td></tr>
+        <tr><td><code>redis</code></td><td><code>redis:7-alpine</code></td><td class="c"><em>internal</em></td><td class="c"><span class="badge b-sync">TCP</span></td><td>Cache-aside (TTL 60s) &amp; rate limit (<code>redis-cli ping</code>).</td></tr>
+        <tr><td><code>postgres</code></td><td><code>postgres:16-alpine</code></td><td class="c"><em>internal</em></td><td class="c"><span class="badge b-sync">TCP</span></td><td>Penyimpanan persisten (<code>pgdata</code>, <code>pg_isready</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Konfigurasi Utama (<code>.env</code>):</strong> <code>POSTGRES_USER</code> (<code>toko</code>), <code>POSTGRES_PASSWORD</code> (wajib diganti dari default), <code>POSTGRES_DB</code> (<code>toko_buku</code>), <code>WORKERS</code> (default <code>1</code>), <code>CACHE_ENABLED</code> (default <code>true</code>), dan <code>RATE_LIMIT</code> (default <code>10</code> req / 10 detik per IP).
+    </div>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 3/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 4: SOAL A1b & A1c ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">2. Bagian A &ndash; Soal A1 (Lanjutan)</div>
+
+    <div class="h3">b. Alasan decoupling Layanan API dan Worker melalui message queue, serta dampak Worker mati sesaat</div>
+    <p>Pada aplikasi monolitik atau pemrosesan sinkron, endpoint <code>POST /transactions</code> harus menahan koneksi HTTP klien hingga validasi stok, simulasi proses (3 detik), dan pembaruan basis data selesai. Memisahkan (<em>decoupling</em>) Layanan API dan Worker transaksi menggunakan <strong>RabbitMQ</strong> memberikan empat keuntungan utama:</p>
+    <ul class="dots">
+      <li><strong>Responsivitas non-blocking:</strong> API hanya memvalidasi payload, memeriksa rate limit/stok awal, menyimpan baris <code>pending</code>, mengirim pesan ke RabbitMQ, lalu langsung membalas HTTP <code>202 Accepted</code>. Lonjakan transaksi tidak membuat worker HTTP kehabisan koneksi atau memicu <em>timeout</em>.</li>
+      <li><strong>Isolasi kegagalan (<em>fault isolation</em>):</strong> Berbeda dengan <code>BackgroundTasks</code> in-process pada UTS (yang langsung hilang jika proses API restart/crash), pesan berada di broker eksternal sehingga gangguan pada Worker tidak menjatuhkan API, katalog buku, maupun halaman laporan.</li>
+      <li><strong>Skalabilitas independen &amp; <em>backpressure</em>:</strong> Jumlah container <code>api</code> dan <code>worker</code> dapat diskalakan secara terpisah. Worker mengatur kapasitas konsumsinya sendiri dengan <code>prefetch_count=10</code> sehingga lonjakan request tertampung aman di antrean.</li>
+      <li><strong>Keandalan pemrosesan:</strong> Menggunakan <em>publisher confirm</em>, retry <em>exponential backoff</em>, <code>ACK</code> setelah <code>COMMIT</code> PostgreSQL, serta pengalihan otomatis ke <code>transaksi.dlq</code> setelah 3 kali gagal.</li>
+    </ul>
+
+    <div class="callout-warn">
+      <strong>Apa yang terjadi jika Worker transaksi mati sesaat (<code>docker compose stop worker</code>)?</strong><br>
+      1. <strong>API tetap normal:</strong> <code>POST /transactions</code> tetap menerima permintaan baru, menyimpan baris berstatus <code>'pending'</code> di PostgreSQL, dan mengembalikan HTTP <code>202 Accepted</code> karena RabbitMQ masih aktif.<br>
+      2. <strong>Pesan tidak hilang:</strong> Karena antrean <code>transaksi</code> dideklarasikan <code>durable=True</code> dan pesan dikirim dengan <code>DeliveryMode.PERSISTENT</code>, seluruh tugas transaksi tetap mengantre aman di disk/memori RabbitMQ (terlihat pada kolom <em>Ready</em> di UI <code>:15672</code>).<br>
+      3. <strong>Pemulihan otomatis saat Worker hidup kembali:</strong> Begitu container <code>worker</code> dinyalakan ulang (atau di-restart otomatis oleh kebijakan <code>restart: unless-stopped</code>), worker langsung terhubung via <code>aio_pika.connect_robust()</code>, mengonsumsi semua pesan tertunda, memotong stok secara atomik, memperbarui status menjadi <code>'completed'</code> (atau <code>'failed'</code>), menginvalidasi cache Redis, dan mengirim <code>ACK</code>.
+    </div>
+
+    <div class="h3" style="margin-top:3.5mm;">c. Bagian I/O-bound vs. CPU-bound, pengaruh model async FastAPI, dan jumlah worker Uvicorn</div>
+    <table class="data compact">
+      <thead>
+        <tr>
+          <th style="width:19%;" class="c">Kategori Beban</th>
+          <th style="width:45%;">Komponen pada Toko Buku Terdistribusi</th>
+          <th style="width:36%;">Karakteristik &amp; Dampak Sistem</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c"><span class="badge b-sync">I/O-bound</span><br><small>(Dominan saat ini)</small></td>
+          <td>
+            &bull; Query PostgreSQL (<code>asyncpg</code> pool min 2 / maks 10).<br>
+            &bull; Operasi cache &amp; rate limit Redis (<code>redis.asyncio</code>).<br>
+            &bull; Publish/consume AMQP RabbitMQ (<code>aio-pika</code>).<br>
+            &bull; Simulasi proses <code>await asyncio.sleep(3)</code> di Worker.<br>
+            &bull; Panggilan HTTP server-side Laravel &rarr; FastAPI.
+          </td>
+          <td>Waktu tunggu habis pada jaringan/disk, bukan perhitungan CPU. Sangat cocok ditangani secara <em>concurrent</em> oleh satu atau beberapa <em>event loop</em> <code>asyncio</code>.</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="badge b-async">CPU-bound</span><br><small>(Berpotensi muncul)</small></td>
+          <td>
+            &bull; Serialisasi/validasi Pydantic JSON pada payload sangat besar.<br>
+            &bull; Pembuatan laporan PDF/ekspor statistik penjualan kompleks.<br>
+            &bull; Hashing password (bcrypt/argon2) bila autentikasi ditambahkan.<br>
+            &bull; Resize/watermark gambar sampul buku &amp; rekomendasi ML.
+          </td>
+          <td>Menghabiskan siklus prosesor secara penuh dan akan memblokir <em>event loop</em> jika dijalankan langsung di coroutine utama tanpa pemisahan proses.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="two-col">
+      <div class="card">
+        <h4>Pengaruh Model Async FastAPI (<code>asyncio</code>)</h4>
+        <ul class="dots" style="margin-bottom:0;">
+          <li>Pada operasi <strong>I/O-bound</strong>, setiap <code>await</code> melepas kontrol ke <em>event loop</em> sehingga satu proses worker dapat melayani puluhan request serentak tanpa menunggu query satu per satu.</li>
+          <li>Pada operasi <strong>CPU-bound</strong>, <em>event loop</em> justru tertahan (<em>blocked</em>) dan tidak bisa memproses request lain hingga perhitungan selesai; tugas berat perlu dipindah ke proses terpisah (<code>multiprocessing</code> / worker khusus).</li>
+        </ul>
+      </div>
+      <div class="card card-blue">
+        <h4>Pengaruh Jumlah Worker Uvicorn (<code>--workers N</code>)</h4>
+        <ul class="dots" style="margin-bottom:0;">
+          <li>Karena Python memiliki <strong>GIL</strong>, multi-threading tidak memberi paralelisme CPU sejati. <code>--workers N</code> menjalankan <strong>N proses independen</strong> (masing-masing dengan GIL, event loop, dan pool <code>asyncpg</code> 2&ndash;10 koneksi sendiri).</li>
+          <li>Meningkatkan throughput paralel untuk beban tinggi &amp; tugas CPU-bound, tetapi menambah penggunaan RAM dan koneksi DB (maks <code>N &times; 10</code>). Inisialisasi skema tetap aman berkat <code>pg_advisory_xact_lock(1)</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 4/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 5: SOAL A2a ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">2. Bagian A &ndash; Soal A2</div>
+
+    <div class="h2">Soal A2 &ndash; Konsistensi dan Cache (7 Poin)</div>
+
+    <div class="h3">a. Alur data satu siklus transaksi lengkap (<code>POST /transactions</code> hingga terlihat di frontend)</div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 740 218" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="sa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#003366"/>
+          </marker>
+          <marker id="sr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+          </marker>
+          <marker id="sg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534"/>
+          </marker>
+        </defs>
+
+        <!-- Participants -->
+        <g font-size="8.2" font-weight="700" text-anchor="middle" fill="#ffffff">
+          <rect x="14" y="8" width="96" height="24" rx="3" fill="#2e74b5"/><text x="62" y="23">Frontend / Client</text>
+          <rect x="136" y="8" width="88" height="24" rx="3" fill="#003366"/><text x="180" y="23">FastAPI (api)</text>
+          <rect x="252" y="8" width="76" height="24" rx="3" fill="#991b1b"/><text x="290" y="23">Redis</text>
+          <rect x="358" y="8" width="90" height="24" rx="3" fill="#003366"/><text x="403" y="23">PostgreSQL</text>
+          <rect x="478" y="8" width="90" height="24" rx="3" fill="#b45309"/><text x="523" y="23">RabbitMQ</text>
+          <rect x="598" y="8" width="122" height="24" rx="3" fill="#2e74b5"/><text x="659" y="23">Worker Transaksi</text>
+        </g>
+
+        <!-- Lifelines -->
+        <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="62" y1="32" x2="62" y2="208"/>
+          <line x1="180" y1="32" x2="180" y2="208"/>
+          <line x1="290" y1="32" x2="290" y2="208"/>
+          <line x1="403" y1="32" x2="403" y2="208"/>
+          <line x1="523" y1="32" x2="523" y2="208"/>
+          <line x1="659" y1="32" x2="659" y2="208"/>
+        </g>
+
+        <!-- Step 1 -->
+        <line x1="62" y1="49" x2="178" y2="49" stroke="#003366" stroke-width="1.3" marker-end="url(#sa)"/>
+        <text x="120" y="45" text-anchor="middle" font-size="6.9" fill="#003366">1. POST /transactions</text>
+        <!-- Step 2 -->
+        <line x1="180" y1="67" x2="288" y2="67" stroke="#003366" stroke-width="1.2" marker-end="url(#sa)"/>
+        <text x="235" y="63" text-anchor="middle" font-size="6.8" fill="#991b1b">2. allowed(ip) &rarr; 429?</text>
+        <!-- Step 3 -->
+        <line x1="180" y1="86" x2="401" y2="86" stroke="#003366" stroke-width="1.2" marker-end="url(#sa)"/>
+        <text x="290" y="82" text-anchor="middle" font-size="6.8" fill="#003366">3. Cek stok (404/409) &amp; INSERT status='pending'</text>
+        <!-- Step 4 -->
+        <line x1="180" y1="105" x2="521" y2="105" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,2.5" marker-end="url(#sr)"/>
+        <text x="350" y="101" text-anchor="middle" font-size="6.8" font-weight="700" fill="#92400e">4. Publish persistent {"id": trx_id} (confirm, retry 3x)</text>
+        <!-- Step 5 -->
+        <line x1="180" y1="122" x2="64" y2="122" stroke="#166534" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#sg)"/>
+        <text x="121" y="118" text-anchor="middle" font-size="6.9" font-weight="700" fill="#166534">5. 202 Accepted (pending)</text>
+        <!-- Step 6 -->
+        <line x1="523" y1="138" x2="657" y2="138" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,2.5" marker-end="url(#sr)"/>
+        <text x="590" y="134" text-anchor="middle" font-size="6.8" fill="#92400e">6. Consume msg</text>
+        <!-- Step 7 -->
+        <line x1="659" y1="156" x2="405" y2="156" stroke="#003366" stroke-width="1.3" marker-end="url(#sa)"/>
+        <text x="532" y="152" text-anchor="middle" font-size="6.7" fill="#003366">7. processing &rarr; sleep(3s) &rarr; FOR UPDATE &amp; stok&gt;=$2</text>
+        <!-- Step 8 -->
+        <line x1="659" y1="175" x2="292" y2="175" stroke="#003366" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#sa)"/>
+        <text x="475" y="171" text-anchor="middle" font-size="6.7" fill="#2e74b5">8. invalidate(book_id) &amp; ACK ke RabbitMQ</text>
+        <!-- Step 9 -->
+        <line x1="62" y1="196" x2="178" y2="196" stroke="#166534" stroke-width="1.3" marker-end="url(#sg)"/>
+        <text x="120" y="192" text-anchor="middle" font-size="6.8" font-weight="700" fill="#166534">9. Polling /transaksi/data (2 dtk)</text>
+        <text x="295" y="199" font-size="6.7" fill="#166534">&rarr; tampil completed / failed</text>
+      </svg>
+    </div>
+    <p class="caption">Gambar 2.2 &mdash; Sequence Diagram Siklus Transaksi Asinkron (<code>POST /transactions</code> hingga UI Laravel)</p>
+
+    <ol class="steps" style="font-size:8.45pt; line-height:1.34;">
+      <li>Pengguna menekan tombol <strong>Beli</strong> di halaman <code>http://localhost:8080/transaksi</code>; Laravel meneruskan permintaan dari sisi server ke <code>POST http://api:8000/transactions</code> dengan JSON <code>{"book_id": ..., "jumlah": ...}</code>.</li>
+      <li>FastAPI memvalidasi struktur payload menggunakan model Pydantic <code>TransactionCreate</code> (jika tidak valid &rarr; HTTP <code>422</code>).</li>
+      <li>API memeriksa kuota permintaan melalui <code>cache.allowed(req.client.host)</code> pada Redis; jika melebihi <code>RATE_LIMIT</code> (default 10 req / 10 dtk), API membalas HTTP <code>429 Too Many Requests</code>.</li>
+      <li>API membaca stok buku di PostgreSQL: mengembalikan HTTP <code>404</code> jika buku tidak ada, atau HTTP <code>409</code> jika <code>stok &lt; jumlah</code>.</li>
+      <li>Transaksi dicatat di tabel <code>transactions</code> dengan status awal <code>'pending'</code> dan <code>total_harga = 0</code>.</li>
+      <li>API memublikasikan pesan persisten <code>{"id": trx_id}</code> ke antrean durable <code>transaksi</code> pada RabbitMQ (dengan <em>publisher confirm</em>, 1 percobaan + 3 retry, timeout 3s, <em>exponential backoff</em> <code>0.5s, 1s, 2s</code>).</li>
+      <li>Jika publikasi tetap gagal setelah 4 percobaan, API menghapus baris <code>pending</code> tersebut agar tidak meninggalkan transaksi yatim lalu membalas HTTP <code>503 Antrean tidak tersedia</code>.</li>
+      <li>Jika publikasi berhasil, API langsung mengembalikan HTTP <code>202 Accepted</code> berisi objek transaksi berstatus <code>'pending'</code> tanpa menunggu proses latar belakang selesai.</li>
+      <li>Worker menerima pesan (<code>prefetch_count=10</code>) lalu mengubah status menjadi <code>'processing'</code> hanya jika status sebelumnya <code>'pending'</code> atau <code>'processing'</code> (penjaga idempotensi).</li>
+      <li>Worker menjalankan simulasi beban I/O selama 3 detik (<code>await asyncio.sleep(3)</code>).</li>
+      <li>Worker membuka transaksi DB (<code>BEGIN ... COMMIT</code>), mengunci baris transaksi dengan <code>SELECT ... FOR UPDATE</code>, lalu menjalankan pembaruan stok atomik: <code>UPDATE books SET stok = stok - $2 WHERE id = $1 AND stok &gt;= $2 RETURNING harga</code>.</li>
+      <li>Jika baris buku berhasil diperbarui (stok cukup), status diubah menjadi <code>'completed'</code> dengan <code>total_harga = harga &times; jumlah</code>; jika stok tidak cukup atau buku sudah terhapus, status menjadi <code>'failed'</code> dan <code>total_harga = 0</code>.</li>
+      <li>Setelah <code>COMMIT</code>, worker memanggil <code>cache.invalidate(book_id)</code> agar katalog Redis menampilkan stok terbaru, lalu mengirim <code>ACK</code> ke RabbitMQ.</li>
+      <li>Di sisi browser, JavaScript pada <code>app.blade.php</code> melakukan <em>polling</em> ke <code>/transaksi/data</code> setiap <strong>2 detik</strong> sehingga perubahan status (<code>pending &rarr; processing &rarr; completed / failed</code>) dan total harga tampil otomatis tanpa me-refresh halaman.</li>
+    </ol>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 5/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 6: SOAL A2b & A2c ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">2. Bagian A &ndash; Soal A2 (Lanjutan)</div>
+
+    <div class="h3">b. Strategi cache-aside pada data resource utama (buku) dan kapan cache dihapus (invalidation)</div>
+    <p>Layanan API menerapkan pola <strong>cache-aside (<em>lazy loading</em>)</strong> di <code>backend/api/cache.py</code> dan <code>backend/api/routes/books.py</code> untuk mempercepat pembacaan resource utama (<code>books</code>):</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 106" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <defs>
+          <marker id="ca" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#003366"/>
+          </marker>
+        </defs>
+        <rect x="14" y="28" width="110" height="46" rx="5" fill="#003366"/>
+        <text x="69" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">GET /books</text>
+        <text x="69" y="62" text-anchor="middle" font-size="7.5" fill="#dbeafe">FastAPI Route</text>
+
+        <rect x="180" y="20" width="136" height="62" rx="5" fill="#ffffff" stroke="#b91c1c" stroke-width="1.5"/>
+        <text x="248" y="39" text-anchor="middle" font-size="9.2" font-weight="700" fill="#991b1b">Redis Cache</text>
+        <text x="248" y="53" text-anchor="middle" font-size="7.4" fill="#4b5563">books:{skip}:{limit}</text>
+        <text x="248" y="65" text-anchor="middle" font-size="7.4" fill="#4b5563">book:{book_id} (TTL 60s)</text>
+
+        <rect x="380" y="28" width="128" height="46" rx="5" fill="#ffffff" stroke="#003366" stroke-width="1.5"/>
+        <text x="444" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#003366">PostgreSQL 16</text>
+        <text x="444" y="62" text-anchor="middle" font-size="7.4" fill="#4b5563">Sumber kebenaran (SoT)</text>
+
+        <rect x="564" y="28" width="140" height="46" rx="5" fill="#dcfce7" stroke="#166534" stroke-width="1.3"/>
+        <text x="634" y="48" text-anchor="middle" font-size="8.8" font-weight="700" fill="#166534">Kembalikan JSON</text>
+        <text x="634" y="62" text-anchor="middle" font-size="7.3" fill="#166534">Cache Hit: tanpa query DB</text>
+
+        <line x1="124" y1="51" x2="178" y2="51" stroke="#003366" stroke-width="1.4" marker-end="url(#ca)"/>
+        <text x="151" y="45" text-anchor="middle" font-size="6.8" fill="#003366">1. cek</text>
+
+        <line x1="316" y1="43" x2="378" y2="43" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#ca)"/>
+        <text x="347" y="38" text-anchor="middle" font-size="6.7" fill="#991b1b">2. MISS</text>
+
+        <line x1="380" y1="61" x2="318" y2="61" stroke="#003366" stroke-width="1.3" marker-end="url(#ca)"/>
+        <text x="349" y="72" text-anchor="middle" font-size="6.6" fill="#003366">3. put() EX 60</text>
+
+        <path d="M 248 20 L 248 9 L 634 9 L 634 26" fill="none" stroke="#166534" stroke-width="1.3" marker-end="url(#ca)"/>
+        <text x="441" y="18" text-anchor="middle" font-size="6.8" font-weight="700" fill="#166534">HIT: langsung kembalikan dari memori Redis (timeout 0,5s; fallback DB bila Redis mati)</text>
+      </svg>
+    </div>
+    <p class="caption">Gambar 2.3 &mdash; Alur Cache-Aside pada Endpoint <code>GET /books</code> dan <code>GET /books/{book_id}</code></p>
+
+    <ul class="dots">
+      <li><strong>Format kunci &amp; TTL:</strong> Daftar berpaginasi disimpan di kunci <code>books:{skip}:{limit}</code> dan detail buku di <code>book:{book_id}</code> dalam bentuk JSON dengan waktu kedaluwarsa <strong><code>TTL = 60</code> detik</strong>.</li>
+      <li><strong>Toggle &amp; ketahanan:</strong> Variabel <code>CACHE_ENABLED</code> dapat mematikan cache untuk pengujian perbandingan. Jika Redis tidak terjangkau (<code>socket_timeout=0.5s</code>), <code>cache.get()</code> mengembalikan <code>None</code> agar API otomatis membaca PostgreSQL.</li>
+    </ul>
+
+    <table class="data compact">
+      <thead>
+        <tr>
+          <th style="width:28%;">Operasi Pemicu Invalidasi</th>
+          <th style="width:24%;">Lokasi Kode</th>
+          <th style="width:26%;">Kunci Redis yang Dihapus</th>
+          <th style="width:22%;">Alasan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong><code>POST /books</code></strong> (tambah buku)</td><td><code>routes/books.py</code></td><td>Semua kunci <code>books:*</code></td><td>Isi daftar/paginasi berubah.</td></tr>
+        <tr><td><strong><code>PUT /books/{id}</code></strong> (ubah buku)</td><td><code>routes/books.py</code></td><td><code>books:*</code> dan <code>book:{id}</code></td><td>Judul, harga, atau stok berubah.</td></tr>
+        <tr><td><strong><code>DELETE /books/{id}</code></strong> (hapus buku)</td><td><code>routes/books.py</code></td><td><code>books:*</code> dan <code>book:{id}</code></td><td>Buku tidak lagi ada di DB.</td></tr>
+        <tr><td><strong>Transaksi selesai</strong> (potong stok)</td><td><code>worker/worker.py</code></td><td><code>books:*</code> dan <code>book:{id}</code></td><td>Stok berkurang setelah <code>COMMIT</code>.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:8.2pt; color:#374151;"><em>Catatan implementasi:</em> Penghapusan daftar dilakukan memakai <code>r.scan_iter("books:*")</code> (non-blocking, lebih aman daripada perintah <code>KEYS *</code>) lalu menghapus seluruh kunci terpilih dalam satu pemanggilan <code>r.delete(*keys)</code>.</p>
+
+    <div class="h3" style="margin-top:3mm;">c. Risiko stale cache dan bagaimana strategi invalidasi maupun TTL menguranginya</div>
+    <p><strong>Stale cache</strong> adalah kondisi ketika data yang tersimpan di Redis sudah tidak mencerminkan nilai terbaru di PostgreSQL (<em>source of truth</em>). Pada Toko Buku Terdistribusi, beberapa risiko nyata yang dapat muncul adalah:</p>
+    <ul class="dots">
+      <li><strong>Stok kadaluarsa (<em>phantom stock</em>):</strong> Setelah worker memotong stok buku dari <code>5</code> menjadi <code>0</code>, pengguna bisa tetap melihat <code>stok = 5</code> di katalog web jika cache tidak dihapus&mdash;berujung pada pengalaman buruk saat pembelian ditolak HTTP <code>409</code>.</li>
+      <li><strong>Harga/metadata tidak sinkron:</strong> Admin mengubah harga buku lewat <code>PUT /books/{id}</code>, tetapi daftar <code>GET /books</code> masih menyajikan harga lama bagi pembeli.</li>
+      <li><strong>Kegagalan invalidasi sementara &amp; <em>race window</em>:</strong> Apabila Redis sempat mati atau mengalami timeout tepat saat <code>cache.invalidate()</code> dipanggil (atau ada request baca <em>cache miss</em> yang membaca data lama lalu menulisnya sesaat setelah data baru di-commit), entri lama bisa bertahan di memori Redis.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Tiga Lapisan Mitigasi pada Sistem Ini:</strong><br>
+      1. <strong>Invalidasi Eksplisit (<em>Active Invalidation</em>):</strong> Menghapus <code>books:*</code> dan <code>book:{id}</code> segera setelah setiap <em>write</em> di API maupun <code>COMMIT</code> di Worker sehingga jendela ketidaksinkronan ditekan mendekati nol pada kondisi normal.<br>
+      2. <strong>TTL 60 Detik (Jaring Pengaman Pasif):</strong> Sekalipun <code>invalidate()</code> gagal akibat gangguan jaringan sementara, data kadaluarsa otomatis terhapus maksimal dalam 60 detik dan terisi ulang dengan data segar dari PostgreSQL.<br>
+      3. <strong>Otoritas Transaksi Tetap di PostgreSQL:</strong> Validasi stok awal pada <code>POST /transactions</code> dan pemotongan stok pada <code>worker.py</code> (<code>WHERE id=$1 AND stok&gt;=$2</code>) <strong>selalu membaca dan memperbarui langsung ke PostgreSQL</strong>&mdash;tidak pernah mempercayai cache&mdash;sehingga stale cache tidak pernah merusak konsistensi data transaksi maupun menyebabkan <em>overselling</em>.
+    </div>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 6/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 7: ERD & ENDPOINT API ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">3. Desain Basis Data &amp; Spesifikasi Endpoint API</div>
+
+    <div class="h2">3.1 Skema Basis Data PostgreSQL &amp; ERD</div>
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 138" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="24" y="8" width="265" height="122" rx="4" fill="#ffffff" stroke="#003366" stroke-width="1.3"/>
+        <rect x="24" y="8" width="265" height="23" rx="4" fill="#003366"/>
+        <text x="156" y="23" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">books</text>
+        <text x="36" y="46" font-size="8.4" font-weight="700" fill="#003366">PK</text><text x="60" y="46" font-size="8.4" fill="#1f2937">id : SERIAL PRIMARY KEY</text>
+        <text x="60" y="61" font-size="8.4" fill="#1f2937">judul : TEXT NOT NULL</text>
+        <text x="60" y="76" font-size="8.4" fill="#1f2937">penulis : TEXT NOT NULL</text>
+        <text x="60" y="91" font-size="8.4" fill="#1f2937">penerbit : TEXT NOT NULL</text>
+        <text x="60" y="106" font-size="8.4" fill="#1f2937">harga : INTEGER CHECK (harga &gt; 0)</text>
+        <text x="60" y="121" font-size="8.4" fill="#1f2937">stok : INTEGER CHECK (stok &gt;= 0)</text>
+
+        <rect x="404" y="8" width="272" height="122" rx="4" fill="#ffffff" stroke="#2e74b5" stroke-width="1.3"/>
+        <rect x="404" y="8" width="272" height="23" rx="4" fill="#2e74b5"/>
+        <text x="540" y="23" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">transactions</text>
+        <text x="416" y="46" font-size="8.4" font-weight="700" fill="#003366">PK</text><text x="440" y="46" font-size="8.4" fill="#1f2937">id : SERIAL PRIMARY KEY</text>
+        <text x="416" y="61" font-size="8.4" font-weight="700" fill="#b45309">FK</text><text x="440" y="61" font-size="8.4" fill="#1f2937">book_id : INTEGER (ON DELETE SET NULL)</text>
+        <text x="440" y="76" font-size="8.4" fill="#1f2937">jumlah : INTEGER CHECK (jumlah &gt; 0)</text>
+        <text x="440" y="91" font-size="8.4" fill="#1f2937">total_harga : BIGINT DEFAULT 0</text>
+        <text x="440" y="106" font-size="8.4" fill="#1f2937">status : TEXT DEFAULT 'pending'</text>
+        <text x="440" y="121" font-size="8.4" fill="#1f2937">created_at : TIMESTAMPTZ DEFAULT now()</text>
+
+        <line x1="289" y1="57" x2="404" y2="57" stroke="#003366" stroke-width="1.5"/>
+        <text x="299" y="51" font-size="8.6" font-weight="700" fill="#003366">1</text>
+        <text x="387" y="51" font-size="8.6" font-weight="700" fill="#003366">0..*</text>
+        <text x="346" y="70" text-anchor="middle" font-size="7.2" fill="#4b5563">ON DELETE SET NULL</text>
+      </svg>
+    </div>
+    <p class="caption">Gambar 3.1 &mdash; ERD <code>books</code> &amp; <code>transactions</code> (Indeks: <code>idx_trx_status</code>; 12 buku seed awal via <code>seed.py</code>)</p>
+
+    <div class="h2">3.2 Daftar Endpoint REST API (<code>http://localhost:8000</code>)</div>
+    <table class="data compact">
+      <thead>
+        <tr>
+          <th style="width:11%;" class="c">Method</th>
+          <th style="width:24%;">Path</th>
+          <th style="width:45%;">Deskripsi Fungsi &amp; Parameter</th>
+          <th style="width:20%;" class="c">Status Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="c"><span class="badge b-get">GET</span></td><td><code>/</code></td><td>Root endpoint, info layanan &amp; tautan <code>/docs</code>.</td><td class="c">200 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-get">GET</span></td><td><code>/books</code></td><td>Daftar buku (<code>skip&gt;=0</code>, <code>1&lt;=limit&lt;=100</code>); Redis cache-aside.</td><td class="c">200 / 422 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-get">GET</span></td><td><code>/books/{book_id}</code></td><td>Detail satu buku berdasarkan ID; Redis cache-aside.</td><td class="c">200 / 404 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-post">POST</span></td><td><code>/books</code></td><td>Tambah buku baru (<code>BookCreate</code>); invalidasi <code>books:*</code>.</td><td class="c">201 / 422 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-put">PUT</span></td><td><code>/books/{book_id}</code></td><td>Perbarui field buku parsial (<code>BookUpdate</code>); invalidasi cache.</td><td class="c">200 / 404 / 422</td></tr>
+        <tr><td class="c"><span class="badge b-del">DELETE</span></td><td><code>/books/{book_id}</code></td><td>Hapus buku (hard delete; FK transaksi menjadi <code>NULL</code>).</td><td class="c">200 / 404 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-post">POST</span></td><td><code>/transactions</code></td><td>Buat transaksi asinkron (<code>TransactionCreate</code>) ke RabbitMQ.</td><td class="c">202 / 404 / 409 / 429 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-get">GET</span></td><td><code>/transactions</code></td><td>Daftar transaksi terbaru; filter opsional <code>?status=...</code>.</td><td class="c">200 / 422 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-get">GET</span></td><td><code>/transactions/{trx_id}</code></td><td>Detail transaksi beserta status pemrosesan terkini.</td><td class="c">200 / 404 / 503</td></tr>
+        <tr><td class="c"><span class="badge b-get">GET</span></td><td><code>/reports/ringkasan</code></td><td>Agregasi jumlah transaksi &amp; total harga per status.</td><td class="c">200 / 503</td></tr>
+      </tbody>
+    </table>
+
+    <div class="h2">3.3 Ringkasan HTTP Status Code &amp; Validasi Pydantic</div>
+    <table class="data compact">
+      <thead>
+        <tr><th style="width:19%;" class="c">Kode Status</th><th style="width:31%;">Makna Singkat</th><th style="width:19%;" class="c">Kode Status</th><th style="width:31%;">Makna Singkat</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c"><strong>200 / 201</strong></td><td>Sukses GET/PUT/DELETE &amp; buku baru.</td><td class="c"><strong>422</strong></td><td>Payload gagal validasi Pydantic.</td></tr>
+        <tr><td class="c"><strong>202 Accepted</strong></td><td>Transaksi masuk antrean (<code>pending</code>).</td><td class="c"><strong>429</strong></td><td>Melebihi <code>RATE_LIMIT</code> / 10 detik.</td></tr>
+        <tr><td class="c"><strong>404 / 409</strong></td><td>Data tidak ada / stok tidak cukup.</td><td class="c"><strong>503</strong></td><td>PostgreSQL atau RabbitMQ tidak tersedia.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:8.2pt;"><strong>Validasi <code>models.py</code>:</strong> <code>judul/penulis/penerbit</code> minimal 1 karakter; <code>harga</code> <code>1..100.000.000</code>; <code>stok</code> <code>0..1.000.000</code>; <code>jumlah</code> <code>1..1.000.000</code>; <code>book_id</code> <code>1..2.147.483.647</code>. Swagger UI otomatis tersedia di <code>http://localhost:8000/docs</code>.</p>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 7/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 8: FRONTEND & STRUKTUR ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">3. (Lanjutan) Antarmuka Web &amp; Struktur Proyek</div>
+
+    <div class="h2">3.4 Antarmuka Web Laravel 12 &amp; Reverse Proxy Nginx</div>
+    <p>Frontend menggunakan <strong>Laravel 12</strong> (PHP 8.3-FPM) di belakang <strong>Nginx</strong> (<code>http://localhost:8080</code>). Seluruh pemanggilan REST API dilakukan dari sisi server (<code>frontend/laravel/routes/web.php</code>) menuju <code>http://api:8000</code> (timeout 20 detik), sehingga tidak memerlukan konfigurasi CORS di browser. Session dan cache memakai driver <code>file</code>.</p>
+    <table class="data compact">
+      <thead>
+        <tr><th style="width:23%;">Route Web</th><th style="width:25%;">Endpoint API Tujuan</th><th style="width:52%;">Fitur pada Antarmuka Pengguna</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>GET /</code></td><td><code>GET /books</code></td><td>Katalog buku (10 item/halaman), form tambah, ubah inline, hapus, &amp; paginasi.</td></tr>
+        <tr><td><code>POST/PUT/DELETE /books</code></td><td><code>POST/PUT/DELETE /books</code></td><td>Meneruskan aksi CRUD ke FastAPI dengan pesan flash sukses/galat.</td></tr>
+        <tr><td><code>GET/POST /transaksi</code></td><td><code>GET /books</code>, <code>POST /transactions</code></td><td>Form pembelian buku &amp; tabel status transaksi otomatis.</td></tr>
+        <tr><td><code>GET /transaksi/data</code></td><td><code>GET /transactions?limit=20</code></td><td>JSON internal untuk <em>polling</em> JavaScript setiap <strong>2 detik</strong>.</td></tr>
+        <tr><td><code>GET /laporan</code></td><td><code>GET /reports/ringkasan</code></td><td>Ringkasan jumlah transaksi &amp; total harga per status.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="h2">3.5 Struktur Direktori Proyek (<code>proyek-uas/</code>)</div>
+    <pre class="cmd">proyek-uas/
+├── docker-compose.yml              <span class="cmd-cm"># Orkestrasi 7 layanan container + volume &amp; healthcheck</span>
+├── .env / .env.example             <span class="cmd-cm"># Konfigurasi DB, WORKERS, CACHE_ENABLED, RATE_LIMIT</span>
+├── locustfile.py                   <span class="cmd-cm"># Skenario uji beban ReadUser &amp; WriteUser</span>
+├── requirements.txt                <span class="cmd-cm"># Dependensi uji beban (locust)</span>
+├── README.md                       <span class="cmd-cm"># Panduan menjalankan, uji beban, &amp; tautan video</span>
+├── backend/
+│   ├── api/
+│   │   ├── Dockerfile              <span class="cmd-cm"># Image FastAPI (Python 3.12-slim)</span>
+│   │   ├── main.py                 <span class="cmd-cm"># Entrypoint FastAPI + handler global HTTP 503</span>
+│   │   ├── database.py             <span class="cmd-cm"># Pool asyncpg, DDL skema, &amp; advisory lock</span>
+│   │   ├── cache.py                <span class="cmd-cm"># Redis cache-aside, invalidasi, &amp; rate limiter</span>
+│   │   ├── models.py               <span class="cmd-cm"># Validasi Pydantic v2</span>
+│   │   ├── seed.py                 <span class="cmd-cm"># Data awal 12 judul buku (idempoten)</span>
+│   │   └── routes/                 <span class="cmd-cm"># books.py, transactions.py, reports.py</span>
+│   └── worker/
+│       ├── Dockerfile              <span class="cmd-cm"># Image consumer (menyalin database.py &amp; cache.py)</span>
+│       └── worker.py               <span class="cmd-cm"># Consumer RabbitMQ, FOR UPDATE, retry, &amp; DLQ</span>
+├── frontend/
+│   ├── Dockerfile                  <span class="cmd-cm"># Build Laravel 12 + PHP 8.3-FPM</span>
+│   ├── nginx/default.conf          <span class="cmd-cm"># Reverse proxy FastCGI ke frontend-php:9000</span>
+│   └── laravel/
+│       ├── routes/web.php          <span class="cmd-cm"># Proxy HTTP server-side ke layanan api</span>
+│       └── resources/views/app.blade.php  <span class="cmd-cm"># Tampilan katalog, transaksi (polling), laporan</span>
+└── docs/
+    ├── laporan_uas.pdf / .html     <span class="cmd-cm"># Laporan UAS resmi (dokumen ini)</span>
+    ├── laporan-uas.md              <span class="cmd-cm"># Versi Markdown terstruktur</span>
+    └── logo_umpontianak.png        <span class="cmd-cm"># Logo resmi universitas untuk cover</span></pre>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 8/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 9: RACE CONDITION & KEANDALAN ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">4. Pencegahan Race Condition &amp; Keandalan Worker</div>
+
+    <div class="h2">4.1 Evolusi Proteksi dari UTS ke UAS</div>
+    <p>Pada UTS, <code>asyncio.Lock</code> hanya mengunci coroutine di dalam <strong>satu proses</strong>. Pada arsitektur terdistribusi (multi-worker Uvicorn / banyak container worker), lock in-memory tidak saling berkoordinasi. Proyek UAS mengatasinya dengan tiga lapis proteksi langsung di level PostgreSQL:</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 132" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="12" y="12" width="228" height="108" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+        <rect x="12" y="12" width="228" height="23" rx="5" fill="#991b1b"/>
+        <text x="126" y="27" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">Pendekatan UTS (In-Memory)</text>
+        <text x="24" y="51" font-size="8.4" font-weight="700" fill="#7f1d1d">asyncio.Lock (lokal per proses)</text>
+        <text x="24" y="67" font-size="7.9" fill="#4b5563">&bull; Aman hanya untuk 1 proses worker.</text>
+        <text x="24" y="81" font-size="7.9" fill="#4b5563">&bull; Tidak koordinasi lintas container.</text>
+        <text x="24" y="95" font-size="7.9" fill="#4b5563">&bull; SQLite file-level locking membatasi</text>
+        <text x="31" y="107" font-size="7.9" fill="#4b5563">performa tulis saat multi-worker.</text>
+
+        <text x="264" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="#003366">&rarr;</text>
+
+        <rect x="288" y="12" width="420" height="108" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3"/>
+        <rect x="288" y="12" width="420" height="23" rx="5" fill="#003366"/>
+        <text x="498" y="27" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">Pendekatan UAS (Database-Level Atomic Guard)</text>
+
+        <rect x="302" y="45" width="122" height="63" rx="4" fill="#ffffff" stroke="#2e74b5" stroke-width="1.1"/>
+        <text x="363" y="60" text-anchor="middle" font-size="8.2" font-weight="700" fill="#003366">1. Idempotensi</text>
+        <text x="363" y="74" text-anchor="middle" font-size="7.3" fill="#374151">UPDATE ... WHERE</text>
+        <text x="363" y="85" text-anchor="middle" font-size="7.3" fill="#374151">status IN ('pending',</text>
+        <text x="363" y="96" text-anchor="middle" font-size="7.3" fill="#374151">'processing')</text>
+
+        <rect x="437" y="45" width="122" height="63" rx="4" fill="#ffffff" stroke="#2e74b5" stroke-width="1.1"/>
+        <text x="498" y="60" text-anchor="middle" font-size="8.2" font-weight="700" fill="#003366">2. Row Lock</text>
+        <text x="498" y="74" text-anchor="middle" font-size="7.3" fill="#374151">BEGIN ... COMMIT</text>
+        <text x="498" y="85" text-anchor="middle" font-size="7.3" fill="#374151">SELECT * ... WHERE</text>
+        <text x="498" y="96" text-anchor="middle" font-size="7.3" fill="#374151">id=$1 FOR UPDATE</text>
+
+        <rect x="572" y="45" width="122" height="63" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+        <text x="633" y="60" text-anchor="middle" font-size="8.2" font-weight="700" fill="#166534">3. Atomic Update</text>
+        <text x="633" y="74" text-anchor="middle" font-size="7.3" fill="#374151">UPDATE books SET</text>
+        <text x="633" y="85" text-anchor="middle" font-size="7.3" fill="#374151">stok = stok - $2</text>
+        <text x="633" y="96" text-anchor="middle" font-size="7.3" fill="#166534" font-weight="700">AND stok &gt;= $2</text>
+      </svg>
+    </div>
+    <p class="caption">Gambar 4.1 &mdash; Perbandingan Pencegahan Race Condition: UTS vs. UAS</p>
+
+    <div class="h2">4.2 Implementasi Inti Transaksi &amp; Dead Letter Queue (<code>worker.py</code>)</div>
+    <pre class="cmd"><span class="cmd-kw">async with</span> pool.acquire() <span class="cmd-kw">as</span> db, db.transaction():  <span class="cmd-cm"># BEGIN ... COMMIT</span>
+    t = <span class="cmd-kw">await</span> db.fetchrow(<span class="cmd-st">"SELECT * FROM transactions WHERE id=$1 FOR UPDATE"</span>, trx_id)
+    <span class="cmd-kw">if not</span> t <span class="cmd-kw">or</span> t[<span class="cmd-st">"status"</span>] != <span class="cmd-st">"processing"</span>:
+        <span class="cmd-kw">return</span>
+    harga = <span class="cmd-kw">await</span> db.fetchval(
+        <span class="cmd-st">"UPDATE books SET stok=stok-$2 WHERE id=$1 AND stok&gt;=$2 RETURNING harga"</span>,
+        t[<span class="cmd-st">"book_id"</span>], t[<span class="cmd-st">"jumlah"</span>])
+    <span class="cmd-kw">await</span> db.execute(<span class="cmd-st">"UPDATE transactions SET status=$2, total_harga=$3 WHERE id=$1"</span>,
+        trx_id, <span class="cmd-st">"completed"</span> <span class="cmd-kw">if</span> harga <span class="cmd-kw">else</span> <span class="cmd-st">"failed"</span>, (harga <span class="cmd-kw">or</span> 0) * t[<span class="cmd-st">"jumlah"</span>])</pre>
+    <p>Jika terjadi exception tak terduga saat memproses pesan, handler memeriksa header <code>x-retry</code>. Untuk <code>retry &lt; 3</code>, worker menunggu <code>2**retry</code> detik (<code>1s, 2s, 4s</code>) lalu memublikasikan ulang pesan ke antrean <code>transaksi</code> dan meng-<code>ACK</code> pesan lama. Setelah <code>retry &gt;= 3</code>, pesan ditolak via <code>msg.reject(requeue=False)</code> sehingga otomatis masuk ke <strong><code>transaksi.dlq</code></strong> untuk diinspeksi tanpa membentuk <em>infinite loop</em>.</p>
+
+    <div class="h2">4.3 Perbaikan Keandalan Kode yang Diterapkan</div>
+    <table class="data compact">
+      <thead>
+        <tr><th style="width:35%;">File</th><th style="width:33%;">Temuan Awal</th><th style="width:32%;">Perbaikan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>backend/api/routes/transactions.py</code></td><td>Pengecekan <code>channel.is_closed</code> dapat melempar <code>AttributeError</code> jika <code>conn.channel()</code> sebelumnya gagal.</td><td>Menambahkan guard <code>channel is None</code> dan blok <code>try/except</code> saat menutup koneksi lama.</td></tr>
+        <tr><td><code>backend/api/cache.py</code></td><td>Perbandingan <code>CACHE_ENABLED == "true"</code> peka huruf besar/kecil.</td><td>Diubah menjadi <code>.lower() == "true"</code> agar aman untuk variasi nilai <code>.env</code>.</td></tr>
+        <tr><td><code>locustfile.py</code></td><td>Kondisi berhenti <code>sent == TOTAL</code> rentan terlewat jika event selesai berdekatan.</td><td>Diubah menjadi <code>sent &gt;= TOTAL and not stopping</code> agar runner berhenti tepat sekali.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Hasil verifikasi statis:</strong> Seluruh 11 file Python telah lolos kompilasi (<code>python -m py_compile</code>) dan <code>docker-compose.yml</code> lolos validasi (<code>docker compose config --quiet</code>).</p>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 9/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 10: UJI BEBAN LOCUST ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">5. Rancangan &amp; Hasil Uji Beban (Locust)</div>
+
+    <div class="callout-warn">
+      <strong>Status Pengukuran Live:</strong> Seluruh kode sumber dan manifest Docker Compose telah terverifikasi secara statis. Namun, pengujian runtime menggunakan Docker &amp; Locust <strong>belum dapat dieksekusi pada mesin penyusunan laporan</strong> karena layanan WSL 2 gagal dimulai akibat virtualisasi belum aktif (rincian di Bagian 7.1). Tabel di bawah disediakan sebagai <strong>templat resmi</strong> tanpa angka fiktif untuk diisi setelah Docker Desktop berjalan normal.
+    </div>
+
+    <div class="h2">5.1 Konfigurasi &amp; Skenario Pengujian (<code>locustfile.py</code>)</div>
+    <ul class="dots">
+      <li><strong>Skenario Read (<code>ReadUser</code>):</strong> Mengirim <code>GET /books?skip=0&amp;limit=10</code> sebanyak <strong>100 request</strong> (20 concurrent users, spawn rate 20/detik) pada empat kombinasi <code>WORKERS</code> (<code>1</code> vs <code>4</code>) dan <code>CACHE_ENABLED</code> (<code>false</code> vs <code>true</code>).</li>
+      <li><strong>Skenario Write (<code>WriteUser</code>):</strong> Mengirim <code>POST /transactions</code> (<code>{"book_id": 1, "jumlah": 1}</code>) sebanyak <strong>50 request</strong> (10 concurrent users, spawn rate 10/detik). Prasyarat: set <code>RATE_LIMIT=1000</code> di <code>.env</code> dan stok buku ID 1 minimal <code>50</code>.</li>
+      <li>Setelah mengubah nilai di <code>.env</code>, jalankan <code>docker compose up -d api</code> sebelum setiap sesi uji.</li>
+    </ul>
+
+    <pre class="cmd"><span class="cmd-cm"># Instalasi alat uji beban</span>
+pip install -r requirements.txt
+
+<span class="cmd-cm"># Jalankan skenario Baca (PowerShell)</span>
+<span class="cmd-kw">$env:TOTAL</span>=100; locust ReadUser --headless -u 20 -r 20 -H http://localhost:8000
+
+<span class="cmd-cm"># Jalankan skenario Tulis (pastikan RATE_LIMIT=1000 &amp; stok buku ID 1 &gt;= 50)</span>
+<span class="cmd-kw">$env:TOTAL</span>=50; locust WriteUser --headless -u 10 -r 10 -H http://localhost:8000</pre>
+
+    <div class="h2">5.2 Tabel Hasil Uji Beban (Templat Pengukuran Aktual)</div>
+    <table class="data compact">
+      <thead>
+        <tr>
+          <th style="width:15%;">Skenario</th>
+          <th style="width:9%;" class="c">Worker</th>
+          <th style="width:10%;" class="c">Cache</th>
+          <th style="width:8%;" class="c">Total</th>
+          <th style="width:8%;" class="c">Gagal</th>
+          <th style="width:10%;" class="c">Avg (ms)</th>
+          <th style="width:10%;" class="c">Med (ms)</th>
+          <th style="width:10%;" class="c">p95 (ms)</th>
+          <th style="width:10%;" class="c">Max (ms)</th>
+          <th style="width:10%;" class="c">RPS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>ReadUser</code></td><td class="c">1</td><td class="c"><code>false</code></td><td class="c">100</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+        <tr><td><code>ReadUser</code></td><td class="c">1</td><td class="c"><code>true</code></td><td class="c">100</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+        <tr><td><code>ReadUser</code></td><td class="c">4</td><td class="c"><code>false</code></td><td class="c">100</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+        <tr><td><code>ReadUser</code></td><td class="c">4</td><td class="c"><code>true</code></td><td class="c">100</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+        <tr><td><code>WriteUser</code></td><td class="c">1</td><td class="c"><code>true</code></td><td class="c">50</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+        <tr><td><code>WriteUser</code></td><td class="c">4</td><td class="c"><code>true</code></td><td class="c">50</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+      </tbody>
+    </table>
+
+    <div class="h2">5.3 Aspek Analisis &amp; Verifikasi Konsistensi Pasca-Uji</div>
+    <table class="data compact">
+      <thead>
+        <tr><th style="width:28%;">Aspek Perbandingan</th><th style="width:72%;">Hipotesis &amp; Indikator yang Dianalisis dari Hasil Aktual</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Dampak Redis Cache</strong><br>(<code>false</code> vs <code>true</code>)</td><td>Pada <code>ReadUser</code>, cache aktif mengurangi query ke PostgreSQL karena 99 dari 100 request membaca kunci <code>books:0:10</code> yang sama dari memori Redis sehingga latensi diharapkan turun dan RPS meningkat.</td></tr>
+        <tr><td><strong>Dampak Multi-Worker</strong><br>(<code>1</code> vs <code>4</code> worker)</td><td>Berbeda dengan SQLite pada UTS (write turun &minus;28,3% akibat <em>file-level locking</em>), PostgreSQL + <code>asyncpg</code> + RabbitMQ memungkinkan 4 worker melayani tulis serentak tanpa antrean kunci file.</td></tr>
+        <tr><td><strong>Audit Konsistensi Stok</strong><br>(<code>WriteUser</code>)</td><td>Pastikan rumus <code>stok_awal &minus; stok_akhir = jumlah transaksi completed</code>, tidak ada stok bernilai negatif, dan antrean <code>transaksi</code> kosong (<code>ready = 0</code> di UI RabbitMQ).</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Tips Dokumentasi Pengumpulan:</strong> Lampirkan tangkapan layar output terminal Locust dan tab <em>Queues</em> RabbitMQ pada laporan atau video presentasi UAS sebagai bukti pengujian otentik.
+    </div>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 10/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 11: FAULT TOLERANCE & FUNGSIONAL ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">6. Rancangan &amp; Matriks Uji Fault Tolerance</div>
+
+    <div class="h2">6.1 Prosedur &amp; Perintah Pengujian Fault Tolerance</div>
+    <p>Pengujian toleransi kesalahan membuktikan bahwa matinya salah satu layanan pendukung tidak menjatuhkan keseluruhan sistem maupun merusak konsistensi transaksi. Perintah sesuai <code>README.md</code>:</p>
+    <pre class="cmd" style="font-size:7.2pt; line-height:1.3; padding:1.8mm 2.8mm;"><span class="cmd-cm"># 1. Matikan Redis -&gt; GET /books tetap berjalan (fallback ke PostgreSQL)</span>
+docker compose stop redis
+curl.exe -i <span class="cmd-st">"http://localhost:8000/books?limit=2"</span>
+
+<span class="cmd-cm"># 2. Matikan RabbitMQ -&gt; POST /transactions mengembalikan HTTP 503 (tanpa pending palsu)</span>
+docker compose stop rabbitmq
+curl.exe -i -X POST http://localhost:8000/transactions -H <span class="cmd-st">"Content-Type: application/json"</span> -d <span class="cmd-st">"{\"book_id\":1,\"jumlah\":1}"</span>
+
+<span class="cmd-cm"># 3. Matikan Worker -&gt; transaksi tetap tersimpan berstatus pending di antrean</span>
+docker compose start rabbitmq
+docker compose stop worker
+<span class="cmd-cm"># (kirim transaksi lewat /transaksi, amati status tertahan di 'pending')</span>
+
+<span class="cmd-cm"># 4. Pulihkan seluruh layanan &amp; verifikasi transaksi otomatis menjadi 'completed'</span>
+docker compose start redis worker</pre>
+
+    <div class="h2" style="margin:2.6mm 0 1.4mm;">6.2 Matriks Perilaku Fault Tolerance</div>
+    <table class="data compact" style="font-size:7.65pt;">
+      <thead>
+        <tr>
+          <th style="width:16%;">Skenario Gangguan</th>
+          <th style="width:39%;">Perilaku yang Dijamin oleh Kode Sumber</th>
+          <th style="width:27%;">Referensi Implementasi</th>
+          <th style="width:18%;" class="c">Status Uji Live</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Redis mati</strong></td>
+          <td><code>GET /books</code> menangkap exception (timeout 0,5s) dan beralih ke PostgreSQL. Rate limiter <em>fail-open</em> sehingga <code>POST /transactions</code> tetap berjalan.</td>
+          <td><code>backend/api/cache.py</code><br>(<code>get()</code>, <code>put()</code>, <code>allowed()</code>)</td>
+          <td class="c"><span class="badge b-wait">Belum dijalankan</span></td>
+        </tr>
+        <tr>
+          <td><strong>RabbitMQ mati</strong></td>
+          <td>API mencoba 4x publish (backoff <code>0.5s, 1s, 2s</code>), lalu mengeksekusi <code>DELETE FROM transactions WHERE id=$1</code> dan membalas HTTP <code>503</code>.</td>
+          <td><code>routes/transactions.py</code><br>(<code>send()</code>, <code>publish()</code>, <code>create()</code>)</td>
+          <td class="c"><span class="badge b-wait">Belum dijalankan</span></td>
+        </tr>
+        <tr>
+          <td><strong>Worker mati</strong></td>
+          <td>API tetap membalas <code>202 Accepted</code> dan menyimpan pesan persisten di antrean durable <code>transaksi</code>. Status tetap <code>pending</code> tanpa kehilangan pesanan.</td>
+          <td><code>backend/worker/worker.py</code><br>(<code>durable=True</code>, <code>PERSISTENT</code>)</td>
+          <td class="c"><span class="badge b-wait">Belum dijalankan</span></td>
+        </tr>
+        <tr>
+          <td><strong>Recovery layanan</strong></td>
+          <td>Saat worker menyala kembali, pesan tertahan otomatis dikonsumsi hingga <code>completed</code> dan cache Redis diperbarui.</td>
+          <td><code>docker-compose.yml</code><br>(<code>restart: unless-stopped</code>)</td>
+          <td class="c"><span class="badge b-wait">Belum dijalankan</span></td>
+        </tr>
+        <tr>
+          <td><strong>PostgreSQL mati</strong></td>
+          <td>Exception handler global pada FastAPI menangkap error koneksi <code>asyncpg</code> dan membalas JSON HTTP <code>503 Basis data tidak tersedia</code>.</td>
+          <td><code>backend/api/main.py</code><br>(<code>unavailable()</code>)</td>
+          <td class="c"><span class="badge b-wait">Belum dijalankan</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="h2" style="margin:2.6mm 0 1.4mm;">6.3 Checklist Uji Fungsional End-to-End</div>
+    <table class="data compact" style="font-size:7.65pt;">
+      <thead>
+        <tr><th style="width:6%;" class="c">No</th><th style="width:27%;">Skenario Fungsional</th><th style="width:49%;">Kriteria Keberhasilan</th><th style="width:18%;" class="c">Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">1</td><td><strong>CRUD Katalog Buku</strong></td><td>Tambah, ubah, hapus di <code>http://localhost:8080/</code> tersimpan di DB &amp; cache terinvalidasi.</td><td class="c"><span class="badge b-wait">Belum dijalankan</span></td></tr>
+        <tr><td class="c">2</td><td><strong>Paginasi Katalog</strong></td><td><code>/?skip=0</code> menampilkan 10 buku, <code>/?skip=10</code> menampilkan 2 buku tersisa (12 seed).</td><td class="c"><span class="badge b-wait">Belum dijalankan</span></td></tr>
+        <tr><td class="c">3</td><td><strong>Pembelian Valid</strong></td><td>Respons <code>202</code>; polling 2 detik menunjukkan <code>pending &rarr; processing &rarr; completed</code> &amp; stok berkurang.</td><td class="c"><span class="badge b-wait">Belum dijalankan</span></td></tr>
+        <tr><td class="c">4</td><td><strong>Stok Tidak Cukup</strong></td><td><code>POST /transactions</code> dengan <code>jumlah &gt; stok</code> ditolak dengan HTTP <code>409 Conflict</code>.</td><td class="c"><span class="badge b-wait">Belum dijalankan</span></td></tr>
+        <tr><td class="c">5</td><td><strong>Rate Limiting</strong></td><td>Pengiriman &gt;10 transaksi dalam &lt;10 detik dari IP yang sama menerima HTTP <code>429</code>.</td><td class="c"><span class="badge b-wait">Belum dijalankan</span></td></tr>
+        <tr><td class="c">6</td><td><strong>Laporan Ringkasan</strong></td><td>Halaman <code>/laporan</code> cocok dengan agregasi <code>GET /reports/ringkasan</code> per status.</td><td class="c"><span class="badge b-wait">Belum dijalankan</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 11/12</span></div>
+</section>
+
+<!-- ==================== HALAMAN 12: KENDALA, KESIMPULAN & REFERENSI ==================== -->
+<section class="page">
+  <div class="page-header">Laporan UAS &nbsp;|&nbsp; Komputasi Paralel dan Terdistribusi &nbsp;|&nbsp; Ganjil 2026/2027</div>
+  <div class="content">
+    <div class="h1">7. Kendala Lingkungan, Kesimpulan &amp; Referensi</div>
+
+    <div class="h2">7.1 Kendala Lingkungan &amp; Aktivasi WSL 2</div>
+    <pre class="cmd" style="font-size:7pt; padding:1.6mm 2.8mm;"><span class="cmd-cm">wsl --status: WSL 2 is unable to start since virtualization is not enabled on this machine.
+Please ensure the "Virtual Machine Platform" optional component is enabled and virtualization is turned on in your computer's firmware settings.</span></pre>
+    <p style="font-size:8.2pt;"><strong>Solusi:</strong> (1) Aktifkan <em>Intel VT-x / AMD-V</em> di BIOS/UEFI; (2) Jalankan <code>wsl.exe --install --no-distribution</code> di PowerShell Administrator; (3) Restart PC lalu buka Docker Desktop hingga <em>Engine running</em>; (4) Jalankan <code>docker compose up -d --build</code> dan <code>docker compose exec api python seed.py</code> untuk mengisi angka pengujian aktual pada Bagian 5&ndash;6.</p>
+
+    <div class="h2">7.2 Kesimpulan &amp; Rekomendasi</div>
+    <p style="font-size:8.35pt;">Proyek <strong>Toko Buku Terdistribusi</strong> telah berhasil meningkatkan arsitektur monolitik UTS menjadi sistem terdistribusi berbasis <strong>7 layanan terisolasi</strong> (Nginx, Laravel 12, FastAPI, PostgreSQL 16, Redis 7, RabbitMQ 3.13, dan Python Worker). Seluruh poin <strong>Soal A1</strong> (decoupling sinkron vs. asinkron, ketahanan saat worker mati, I/O-bound vs. CPU-bound, serta peran async FastAPI dan multi-worker Uvicorn) dan <strong>Soal A2</strong> (siklus transaksi lengkap hingga UI Laravel, strategi cache-aside &amp; invalidasi, serta mitigasi risiko <em>stale cache</em>) telah terimplementasi di kode sumber dan terverifikasi secara statis (<code>py_compile</code> &amp; <code>docker compose config</code>).</p>
+    <p style="font-size:8.2pt;"><em>Rekomendasi lanjutan:</em> autentikasi JWT &amp; HTTPS/TLS, forwarding header <code>X-Forwarded-For</code> untuk rate limiting di belakang proxy Laravel, <em>delayed retry queue</em> berbasis TTL+DLX di worker, suite tes otomatis (<code>pytest</code>), serta observabilitas Prometheus/Grafana/OpenTelemetry.</p>
+
+    <div class="h2">7.3 Referensi</div>
+    <table class="data compact" style="font-size:7.6pt;">
+      <thead>
+        <tr>
+          <th style="width:7%;" class="c">No.</th>
+          <th style="width:27%;">Sumber</th>
+          <th style="width:36%;">URL Dokumentasi</th>
+          <th style="width:7%;" class="c">No.</th>
+          <th style="width:23%;">Sumber &amp; URL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">[1]</td><td>FastAPI Documentation</td><td>https://fastapi.tiangolo.com</td><td class="c">[7]</td><td>aio-pika (aio-pika.readthedocs.io)</td></tr>
+        <tr><td class="c">[2]</td><td>Uvicorn ASGI Server</td><td>https://www.uvicorn.org</td><td class="c">[8]</td><td>Pydantic v2 (docs.pydantic.dev)</td></tr>
+        <tr><td class="c">[3]</td><td>PostgreSQL 16 Docs</td><td>https://www.postgresql.org/docs/16/</td><td class="c">[9]</td><td>Laravel 12 (laravel.com/docs/12.x)</td></tr>
+        <tr><td class="c">[4]</td><td>asyncpg Documentation</td><td>https://magicstack.github.io/asyncpg/</td><td class="c">[10]</td><td>Nginx (nginx.org/en/docs/)</td></tr>
+        <tr><td class="c">[5]</td><td>Redis Documentation</td><td>https://redis.io/docs/latest/</td><td class="c">[11]</td><td>Docker Compose (docs.docker.com)</td></tr>
+        <tr><td class="c">[6]</td><td>RabbitMQ Docs</td><td>https://www.rabbitmq.com/docs</td><td class="c">[12]</td><td>Locust (locust.io)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout" style="margin-top:3mm;">
+      <strong>Lampiran Video Presentasi UAS (YouTube Unlisted):</strong> <em>(isi tautan setelah video selesai diunggah)</em>
+    </div>
+
+    <div class="sign-box">
+      Pontianak, Desember 2026<br>
+      Mahasiswa,
+      <div class="name">Muhammad Rizal Assidiq</div>
+      NIM. 231220126
+    </div>
+  </div>
+  <div class="page-footer"><span>Muhammad Rizal Assidiq &nbsp;|&nbsp; NIM: 231220126</span><span>Halaman 12/12</span></div>
+</section>
+
+</body>
+</html>

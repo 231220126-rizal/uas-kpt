@@ -1,0 +1,53 @@
+x-backend-env: &benv
+  DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+  REDIS_URL: redis://redis:6379/0
+  RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+  CACHE_ENABLED: ${CACHE_ENABLED:-true}
+  RATE_LIMIT: ${RATE_LIMIT:-10}
+x-deps: &deps
+  postgres: {condition: service_healthy}
+  redis: {condition: service_healthy}
+  rabbitmq: {condition: service_healthy}
+services:
+  postgres:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"], interval: 5s, retries: 20}
+  redis:
+    image: redis:7-alpine
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20}
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    hostname: rabbitmq
+    ports: ["15672:15672"]
+    volumes: [mqdata:/var/lib/rabbitmq]
+    healthcheck: {test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"], interval: 10s, retries: 20}
+  api:
+    build: ./backend/api
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --workers ${WORKERS:-1}
+    environment: *benv
+    ports: ["8000:8000"]
+    depends_on: *deps
+    healthcheck: {test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/')"], interval: 5s, retries: 20}
+  worker:
+    build: {context: ./backend, dockerfile: worker/Dockerfile}
+    environment: *benv
+    depends_on: *deps
+    restart: unless-stopped
+  frontend-php:
+    build: ./frontend
+    environment:
+      BACKEND_API_URL: http://api:8000
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+    depends_on:
+      api: {condition: service_healthy}
+  frontend-nginx:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes: [./frontend/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro]
+    depends_on: [frontend-php]
+volumes:
+  pgdata:
+  mqdata:
